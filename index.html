@@ -7,64 +7,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2F3F8;--panel:#fff;--ink:#171A26;--mute:#5F647B;--line:#DADDE8;--brand:#3D4DFF;--brand-ink:#fff;--accent:#D93F2B;--r:14px}
-@media (prefers-color-scheme:dark){:root{--bg:#10121B;--panel:#181B27;--ink:#ECEEF6;--mute:#9AA0B8;--line:#2A2E40;--brand:#6F7CFF;--brand-ink:#0B0D17;--accent:#FF7B67}}
+:root{--bg:#FAFAFA;--panel:#fff;--ink:#262626;--mute:#737373;--line:#DBDBDB;--brand:#0095F6;--brand-ink:#fff;--accent:#ED4956;--r:12px;--ig:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 55%,#962FBF 78%,#4F5BD5)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--panel:#121212;--ink:#F5F5F5;--mute:#A8A8A8;--line:#262626;--brand:#4CB5F9;--brand-ink:#000;--accent:#FF6B77}}
 *{box-sizing:border-box;margin:0}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
 h2,.logo{font-family:'Sora',system-ui,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
-.logo{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
-.logo i{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--brand),#FF6A55,var(--brand))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{font-weight:700;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--ig);position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border:2px solid #fff;border-radius:50%}
+.logo span{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent}
 button{font:inherit;cursor:pointer}
-.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:10px}
-.ghost:hover{border-color:var(--brand)}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:500}
+.ghost:hover{background:var(--bg)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-main{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 62px)}
-aside{padding:22px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px}
-.tabs button{border:0;background:none;padding:10px;border-radius:9px;color:var(--mute);font-weight:500}
-.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(20,22,40,.12)}
-label{font-size:13px;color:var(--mute);display:block;margin-bottom:6px}
+main{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 62px)}
+aside{padding:22px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:12px;color:var(--mute);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:6px;font-weight:500}
 textarea,select,input[type=text],input[type=url]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 textarea{min-height:110px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{border:1px solid var(--line);background:none;color:var(--ink);padding:6px 12px;border-radius:99px;font-size:13px}
 .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+#styles{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:4px 2px 8px;scrollbar-width:none}
+#styles .chip{border:0;background:none;padding:0;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);min-width:62px;font-size:12px}
+#styles .ring{width:60px;height:60px;border-radius:50%;padding:3px;background:var(--line);display:grid;place-items:center;transition:transform .15s}
+#styles .ring b{width:100%;height:100%;border-radius:50%;background:var(--panel);border:2px solid var(--panel);display:grid;place-items:center;font-size:24px;font-weight:400}
+#styles .chip[aria-pressed=true]{background:none;color:var(--ink);font-weight:600}
+#styles .chip[aria-pressed=true] .ring{background:var(--ig);transform:scale(1.06)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.go{background:var(--brand);color:var(--brand-ink);border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px}
+.go{background:var(--ig);color:#fff;border:0;padding:14px;border-radius:10px;font-weight:700;font-size:16px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.go:hover:not(:disabled){filter:brightness(1.07)}
 .go:disabled{opacity:.55;cursor:progress}
 section{padding:26px;overflow:auto}
-.empty{border:2px dashed var(--line);border-radius:var(--r);padding:60px 24px;text-align:center;color:var(--mute)}
+.empty{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:56px 24px;text-align:center;color:var(--mute)}
+.empty::before{content:"";display:block;width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--ig);-webkit-mask:radial-gradient(circle,transparent 22px,#000 23px 26px,transparent 27px);mask:radial-gradient(circle,transparent 22px,#000 23px 26px,transparent 27px)}
 .empty h2{color:var(--ink);font-size:22px;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--ig);padding:2px;position:relative}
+.av::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--panel);border:3px solid var(--panel);box-sizing:border-box;background:var(--bg)}
+.ph b{font-weight:600}
 .media{aspect-ratio:var(--ar,1/1);background:var(--bg);display:grid;place-items:center;position:relative}
 .media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
 .skel{position:absolute;inset:0;background:linear-gradient(100deg,var(--bg) 30%,var(--line) 50%,var(--bg) 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
 .st{position:relative;font-size:13px;color:var(--mute);padding:0 16px;text-align:center}
 @keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
-.meta{padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute)}
-.meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acts{display:flex;gap:6px}
-.meta .ghost{padding:4px 10px;font-size:13px}
+.meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mute)}
+.meta span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.acts{display:flex;gap:8px}
+.meta .ghost{padding:5px 12px;font-size:13px;flex:1}
 .err{padding:16px;color:var(--accent);font-size:14px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .refine{padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .refine .chips{gap:6px}
 .same{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
 dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);padding:22px;width:min(480px,92vw)}
-dialog::backdrop{background:rgba(10,12,20,.55)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{font-size:18px;margin-bottom:6px}
 dialog p,.hint{font-size:12.5px;color:var(--mute)}
 dialog p{margin-bottom:12px}
 dialog label{margin-top:12px}
-.foot{padding:0 26px 20px;font-size:12px;color:var(--mute)}
-@media (max-width:820px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}}
+input[type=range]{width:100%;accent-color:var(--brand)}
+input[type=file]{width:100%;font:inherit;color:var(--mute)}
+#tune label{margin-top:10px}
+.media{overflow:hidden}
+.composer{border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:10px 12px 8px}
+.composer:focus-within{border-color:var(--brand)}
+.composer textarea{border:0;background:none;padding:4px 2px;min-height:90px;border-radius:0;resize:none}
+.composer textarea:focus-visible{outline:none}
+.cbar{display:flex;align-items:center;padding-top:6px}
+.plus{width:36px;height:36px;border-radius:50%;border:0;background:var(--ig);display:grid;place-items:center;box-shadow:0 2px 8px rgba(214,41,118,.35)}
+.plus:hover{filter:brightness(1.08)}
+.att{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
+.thumb{width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--line);flex:none}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+#attname{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x{border:0;background:var(--line);color:var(--ink);width:26px;height:26px;border-radius:50%;font-size:12px}
+@media (max-width:820px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}section{padding:16px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><i></i>Lumen Studio</div>
+  <div class="logo"><i></i><span>Lumen Studio</span></div>
   <button class="ghost" id="openSet">Settings</button>
 </header>
 
@@ -75,22 +104,34 @@ dialog label{margin-top:12px}
     <button role="tab" aria-selected="false" data-mode="video">Video</button>
   </div>
   <div>
-    <label for="prompt">Aap kya banana chahte hain?</label>
-    <textarea id="prompt" maxlength="600" placeholder="Jaise: baarish mein Mumbai ki ek neon gali, cinematic lighting"></textarea>
-    <p class="hint">Ctrl+Enter dabakar bhi generate kar sakte hain.</p>
+    <label for="prompt" id="plabel">Aap kya banana chahte hain?</label>
+    <div class="composer">
+      <div class="att" id="att" hidden>
+        <div class="thumb" id="thumb"></div><span id="attname"></span>
+        <button type="button" class="x" id="attx" aria-label="Attachment hata dein">&#10005;</button>
+      </div>
+      <textarea id="prompt" maxlength="600" placeholder="Jaise: baarish mein Mumbai ki ek neon gali, cinematic lighting"></textarea>
+      <div class="cbar">
+        <button type="button" class="plus" id="plus" aria-label="Photo ya video jodein" title="Photo ya video jodein">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <input type="file" id="file" accept="image/*,video/*" hidden>
+      </div>
+    </div>
+    <p class="hint">Photo ya video badalni ho to + dabakar jodein. Ctrl+Enter se bhi generate hota hai.</p>
   </div>
-  <div>
+  <div id="styleBox">
     <label>Style</label>
-    <div class="chips" id="styles">
-      <button class="chip" aria-pressed="true" data-s="">Auto</button>
-      <button class="chip" aria-pressed="false" data-s="photorealistic, 85mm, natural light">Photo</button>
-      <button class="chip" aria-pressed="false" data-s="cinematic, dramatic lighting, film grain">Cinematic</button>
-      <button class="chip" aria-pressed="false" data-s="anime style, vibrant, detailed">Anime</button>
-      <button class="chip" aria-pressed="false" data-s="3D render, soft studio light">3D</button>
-      <button class="chip" aria-pressed="false" data-s="watercolor illustration, paper texture">Painting</button>
+    <div class="chips" id="styles" role="group" aria-label="Style">
+      <button class="chip" aria-pressed="true" data-s=""><span class="ring"><b aria-hidden="true">✨</b></span>Auto</button>
+      <button class="chip" aria-pressed="false" data-s="photorealistic, 85mm, natural light"><span class="ring"><b aria-hidden="true">📷</b></span>Photo</button>
+      <button class="chip" aria-pressed="false" data-s="cinematic, dramatic lighting, film grain"><span class="ring"><b aria-hidden="true">🎬</b></span>Cinematic</button>
+      <button class="chip" aria-pressed="false" data-s="anime style, vibrant, detailed"><span class="ring"><b aria-hidden="true">🌸</b></span>Anime</button>
+      <button class="chip" aria-pressed="false" data-s="3D render, soft studio light"><span class="ring"><b aria-hidden="true">🧊</b></span>3D</button>
+      <button class="chip" aria-pressed="false" data-s="watercolor illustration, paper texture"><span class="ring"><b aria-hidden="true">🎨</b></span>Painting</button>
     </div>
   </div>
-  <div class="row">
+  <div class="row" id="sizeRow">
     <div><label for="ratio">Size</label>
       <select id="ratio"><option value="1:1">Square 1:1</option><option value="16:9">Wide 16:9</option><option value="9:16">Tall 9:16</option><option value="4:5">Portrait 4:5</option></select></div>
     <div id="countBox"><label for="count">Images</label>
@@ -107,7 +148,6 @@ dialog label{margin-top:12px}
   <div class="grid" id="grid"></div>
 </section>
 </main>
-<p class="foot">Free image service par limit lagti hai, isliye images ek ke baad ek banti hain. Kisi aur ka chehra, naam ya copyright wali cheez bina ijazat na banayein.</p>
 
 <dialog id="dlg">
   <h2>Settings</h2>
@@ -118,6 +158,9 @@ dialog label{margin-top:12px}
   <label for="vurl">Video API endpoint</label>
   <input id="vurl" type="url" placeholder="https://your-server.com/api/video">
   <p class="hint" style="margin-top:6px">POST JSON: prompt, aspect_ratio, duration (Improve par instruction, previous_url bhi). Reply: {"url":"..."} ya lambe kaam ke liye {"poll_url":"..."}, jo baad mein {"url":"..."} de.</p>
+  <label for="eurl">Edit API endpoint (photo/video badalne ke liye)</label>
+  <input id="eurl" type="url" placeholder="https://your-server.com/api/edit">
+  <p class="hint" style="margin-top:6px">POST multipart/form-data: file, prompt, type (image ya video). Reply: {"url":"..."} ya {"poll_url":"..."}.</p>
   <div class="row" style="margin-top:16px">
     <button class="ghost" id="cancel">Cancel</button>
     <button class="go" id="save" style="padding:10px">Save</button>
@@ -132,28 +175,27 @@ const FIXES=['Zyada sharp aur detailed','Roshni behtar karo','Background saaf ka
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let mode='image',style='',busy=false;
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let vurl=store.get('lumen_vurl'),iurl=store.get('lumen_iurl');
+let vurl=store.get('lumen_vurl'),iurl=store.get('lumen_iurl'),eurl=store.get('lumen_eurl');
 $('#prompt').value=store.get('lumen_prompt');
 
 function note(t){$('#note').textContent=t}
 function setMode(m){
   mode=m;
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.mode===m));
-  $('#countBox').hidden=m==='video';$('#durBox').hidden=m==='image';
-  $('#go').textContent=m==='image'?'Generate image':'Generate video';
-  note(m==='video'&&!vurl?'Video ke liye pehle Settings mein API endpoint set karein.':'');
+  $('#countBox').hidden=m!=='image';$('#durBox').hidden=m!=='video';
+  refreshAttach();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.querySelectorAll('#styles .chip').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('#styles .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));style=c.dataset.s;
 });
-$('#openSet').onclick=()=>{$('#iurl').value=iurl;$('#vurl').value=vurl;$('#dlg').showModal()};
+$('#openSet').onclick=()=>{$('#iurl').value=iurl;$('#vurl').value=vurl;$('#eurl').value=eurl;$('#dlg').showModal()};
 $('#cancel').onclick=()=>$('#dlg').close();
 $('#save').onclick=()=>{
-  const i=$('#iurl').value.trim(),v=$('#vurl').value.trim();
-  if((i&&!/^https:\/\//.test(i))||(v&&!/^https:\/\//.test(v))){alert('URL https:// se shuru hona chahiye.');return}
+  const i=$('#iurl').value.trim(),v=$('#vurl').value.trim(),e=$('#eurl').value.trim();
+  if([i,v,e].some(u=>u&&!/^https:\/\//.test(u))){alert('URL https:// se shuru hona chahiye.');return}
   if(i&&!/\{prompt\}/.test(i)){alert('Image API URL mein {prompt} hona zaroori hai.');return}
-  iurl=i;vurl=v;store.set('lumen_iurl',i);store.set('lumen_vurl',v);$('#dlg').close();setMode(mode);
+  iurl=i;vurl=v;eurl=e;store.set('lumen_iurl',i);store.set('lumen_vurl',v);store.set('lumen_eurl',e);$('#dlg').close();setMode(mode);
 };
 
 /* ---------- cards ---------- */
@@ -196,6 +238,7 @@ function toggleRefine(c,data){
     const sm=r.querySelector('.sm');r.remove();
     const fixes=(data.fixes||[]).concat(f).slice(-3);
     if(data.mode==='image')runImage({base:data.base,fixes,ratio:data.ratio,seed:sm&&!sm.checked?0:data.seed,tag:'Sudhaar'});
+    else if(data.mode==='edit')runEdit({file:data.file,base:data.base,fixes,tag:'Sudhaar'});
     else runVideo({base:data.base,fixes,ratio:data.ratio,dur:data.dur,prev:data.url,tag:'Sudhaar'});
   };
   r.querySelector('.go').onclick=run;fix.onkeydown=e=>{if(e.key==='Enter')run()};
@@ -266,6 +309,58 @@ async function runVideo(d){
   return go();
 }
 
+/* ---------- upload (+) ---------- */
+let curFile=null,thumbUrl='';
+function refreshAttach(){
+  const has=!!curFile;
+  $('#att').hidden=!has;$('#styleBox').hidden=has;$('#sizeRow').hidden=has;
+  $('#plabel').textContent=has?'Kya badlav chahiye?':'Aap kya banana chahte hain?';
+  $('#prompt').placeholder=has?'Jaise: background samundar kinare wala karo, kapde neele karo':'Jaise: baarish mein Mumbai ki ek neon gali, cinematic lighting';
+  $('#go').textContent=has?'AI se badlo':(mode==='image'?'Generate image':'Generate video');
+  note(has&&!eurl?'AI edit ke liye Settings mein Edit API endpoint set karein.':(!has&&mode==='video'&&!vurl?'Video ke liye pehle Settings mein API endpoint set karein.':''));
+}
+$('#plus').onclick=()=>$('#file').click();
+$('#attx').onclick=()=>{curFile=null;if(thumbUrl)URL.revokeObjectURL(thumbUrl);thumbUrl='';$('#file').value='';refreshAttach()};
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const isV=f.type.startsWith('video'),isI=f.type.startsWith('image');
+  if(!isV&&!isI){note('Sirf photo ya video chuniye.');return}
+  if(f.size>(isV?100:10)*1024*1024){note(isV?'Video 100 MB se chhoti honi chahiye.':'Photo 10 MB se chhoti honi chahiye.');return}
+  if(thumbUrl)URL.revokeObjectURL(thumbUrl);
+  curFile=f;thumbUrl=URL.createObjectURL(f);
+  const t=$('#thumb');t.innerHTML='';
+  const el=document.createElement(isV?'video':'img');el.src=thumbUrl;if(isV){el.muted=true;el.playsInline=true}else el.alt='';
+  t.appendChild(el);$('#attname').textContent=f.name;
+  refreshAttach();$('#prompt').focus();
+};
+async function runEdit(d){
+  const text=fullPrompt(d),c=card('1:1',text,d.tag),isV=d.file.type.startsWith('video');c.dataset.id=++uid;
+  const go=async()=>{
+    if(!eurl){fail(c,'Edit API endpoint set nahi hai. Settings kholkar daaliye.');return}
+    status(c,isV?'Video edit ho rahi hai, kuch minute lag sakte hain…':'Edit ho rahi hai…');
+    const ctl=new AbortController(),kill=setTimeout(()=>ctl.abort(),300000);
+    try{
+      const fd=new FormData();fd.append('file',d.file);fd.append('prompt',text);fd.append('type',isV?'video':'image');
+      let r=await fetch(eurl,{method:'POST',body:fd,signal:ctl.signal});
+      if(!r.ok)throw new Error('Server ne '+r.status+' diya');
+      let j=await r.json();
+      while(!j.url&&j.poll_url){
+        await sleep(5000);r=await fetch(j.poll_url,{signal:ctl.signal});
+        if(!r.ok)throw new Error('Status check fail ('+r.status+')');
+        const n=await r.json();if(n.error)throw new Error(n.error);j=Object.assign(j,n);
+      }
+      if(!j.url)throw new Error('Response mein url nahi mila');
+      const m=c.querySelector('.media');m.innerHTML='';m.style.aspectRatio='auto';
+      let el;
+      if(isV){el=document.createElement('video');el.controls=true;el.loop=true;el.muted=true;el.playsInline=true}else{el=document.createElement('img');el.alt=text}
+      el.src=j.url;el.style.height='auto';m.appendChild(el);
+      done(c,{mode:'edit',base:d.base,fixes:d.fixes,file:d.file,url:j.url},isV?'lumen-edit.mp4':'lumen-edit.png');
+    }catch(e){fail(c,e.name==='AbortError'?'Bahut der lag gayi (5 minute). Dobara try karein.':'Edit nahi ho saka: '+e.message,go)}
+    finally{clearTimeout(kill)}
+  };
+  return go();
+}
+
 /* ---------- generate ---------- */
 async function generate(){
   const p=$('#prompt').value.trim();
@@ -275,7 +370,8 @@ async function generate(){
   busy=true;$('#go').disabled=true;note('');store.set('lumen_prompt',p);
   const base=style?p+', '+style:p,ratio=$('#ratio').value;
   try{
-    if(mode==='image')await Promise.all(Array.from({length:+$('#count').value},()=>runImage({base,fixes:[],ratio,seed:0})));
+    if(curFile)await runEdit({file:curFile,base:p,fixes:[]});
+    else if(mode==='image')await Promise.all(Array.from({length:+$('#count').value},()=>runImage({base,fixes:[],ratio,seed:0})));
     else await runVideo({base,fixes:[],ratio,dur:$('#dur').value});
   }catch(e){note('Kuch galat hua: '+e.message)}
   finally{busy=false;$('#go').disabled=false}
