@@ -155,6 +155,9 @@ input[type=file]{width:100%;font:inherit;color:var(--mute)}
   <label for="iurl">Image API URL (aage chalkar provider badalne ke liye)</label>
   <input id="iurl" type="url" placeholder="https://.../{prompt}?width={w}&height={h}&seed={seed}">
   <p class="hint" style="margin-top:6px">Tokens: {prompt} {w} {h} {seed}. Khaali chhodne par free default use hoga.</p>
+  <label for="ikey">Image API key (free, pk_ wali)</label>
+  <input id="ikey" type="text" autocomplete="off" placeholder="pk_...">
+  <p class="hint" style="margin-top:6px">enter.pollinations.ai se free key banayein. Sirf pk_ (publishable) key daalein, sk_ (secret) key kabhi nahi.</p>
   <label for="vurl">Video API endpoint</label>
   <input id="vurl" type="url" placeholder="https://your-server.com/api/video">
   <p class="hint" style="margin-top:6px">POST JSON: prompt, aspect_ratio, duration (Improve par instruction, previous_url bhi). Reply: {"url":"..."} ya lambe kaam ke liye {"poll_url":"..."}, jo baad mein {"url":"..."} de.</p>
@@ -169,13 +172,14 @@ input[type=file]{width:100%;font:inherit;color:var(--mute)}
 
 <script>
 const $=s=>document.querySelector(s);
-const DEF_IMG='https://image.pollinations.ai/prompt/{prompt}?width={w}&height={h}&seed={seed}&nologo=true';
+const DEF_IMG='https://gen.pollinations.ai/image/{prompt}?model=flux&width={w}&height={h}&seed={seed}&nologo=true&key={key}';
 const SIZES={'1:1':[1024,1024],'16:9':[1280,720],'9:16':[720,1280],'4:5':[896,1120]};
 const FIXES=['Zyada sharp aur detailed','Roshni behtar karo','Background saaf karo','Rang zyada vibrant'];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let mode='image',style='',busy=false;
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let vurl=store.get('lumen_vurl'),iurl=store.get('lumen_iurl'),eurl=store.get('lumen_eurl');
+let vurl=store.get('lumen_vurl'),iurl=store.get('lumen_iurl'),eurl=store.get('lumen_eurl'),ikey=store.get('lumen_ikey');
+if(/image\.pollinations\.ai/.test(iurl)){iurl='';store.set('lumen_iurl','')}
 $('#prompt').value=store.get('lumen_prompt');
 
 function note(t){$('#note').textContent=t}
@@ -189,13 +193,14 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dat
 document.querySelectorAll('#styles .chip').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('#styles .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));style=c.dataset.s;
 });
-$('#openSet').onclick=()=>{$('#iurl').value=iurl;$('#vurl').value=vurl;$('#eurl').value=eurl;$('#dlg').showModal()};
+$('#openSet').onclick=()=>{$('#iurl').value=iurl;$('#vurl').value=vurl;$('#eurl').value=eurl;$('#ikey').value=ikey;$('#dlg').showModal()};
 $('#cancel').onclick=()=>$('#dlg').close();
 $('#save').onclick=()=>{
-  const i=$('#iurl').value.trim(),v=$('#vurl').value.trim(),e=$('#eurl').value.trim();
+  const i=$('#iurl').value.trim(),v=$('#vurl').value.trim(),e=$('#eurl').value.trim(),k=$('#ikey').value.trim();
+  if(/^sk_/.test(k)){alert('Secret key (sk_) website mein na daalein. Sirf pk_ key use karein.');return}
   if([i,v,e].some(u=>u&&!/^https:\/\//.test(u))){alert('URL https:// se shuru hona chahiye.');return}
   if(i&&!/\{prompt\}/.test(i)){alert('Image API URL mein {prompt} hona zaroori hai.');return}
-  iurl=i;vurl=v;eurl=e;store.set('lumen_iurl',i);store.set('lumen_vurl',v);store.set('lumen_eurl',e);$('#dlg').close();setMode(mode);
+  iurl=i;vurl=v;eurl=e;ikey=k;store.set('lumen_ikey',k);store.set('lumen_iurl',i);store.set('lumen_vurl',v);store.set('lumen_eurl',e);$('#dlg').close();setMode(mode);
 };
 
 /* ---------- cards ---------- */
@@ -258,7 +263,9 @@ function loadImg(url){
 }
 function imgUrl(p,ratio,seed){
   const [w,h]=SIZES[ratio];
-  return (iurl||DEF_IMG).replace('{prompt}',encodeURIComponent(p)).replace('{w}',w).replace('{h}',h).replace('{seed}',seed);
+  let u=(iurl||DEF_IMG).replace('{prompt}',encodeURIComponent(p)).replace('{w}',w).replace('{h}',h).replace('{seed}',seed).replace('{key}',encodeURIComponent(ikey));
+  if(!ikey)u=u.replace(/&key=$/,'').replace(/&key=&/,'&');
+  return u;
 }
 function runImage(d){
   const text=fullPrompt(d),c=card(d.ratio,text,d.tag);c.dataset.id=++uid;
@@ -275,7 +282,7 @@ function runImage(d){
           done(c,{mode:'image',base:d.base,fixes:d.fixes,ratio:d.ratio,seed,url},'lumen-'+seed+'.jpg');return;
         }catch(e){if(i<2)await sleep(10000*(i+1))}
       }
-      fail(c,'Image nahi ban saki. Free service par abhi bheed ya limit ho sakti hai.',attempt);
+      fail(c,ikey?'Image nahi ban saki. Key ya limit check karein, ya thodi der baad try karein.':'Image nahi ban saki. Is service ko ab free key chahiye ho sakti hai. Settings mein key daalein.',attempt);
     });
   };
   return attempt();
